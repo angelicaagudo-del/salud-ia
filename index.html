@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IA para Salud y Bienestar · Curso +55</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  :root {
+    --verde-oscuro: #1a5c2a;
+    --verde-medio: #2e8b47;
+    --verde-claro: #5cb85c;
+    --verde-suave: #d4edda;
+    --verde-menta: #a8d5b5;
+    --amarillo-vivo: #f5c518;
+    --amarillo-claro: #fff8cc;
+    --amarillo-calido: #ffd966;
+    --blanco: #ffffff;
+    --gris-suave: #f7f9f7;
+    --gris-texto: #3a3a3a;
+    --sombra: 0 6px 24px rgba(46,139,71,0.12);
+    --radio: 18px;
+    --radio-btn: 50px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--gris-suave);
+    color: var(--gris-texto);
+    min-height: 100vh;
+  }
+
+  /* ── PANTALLA DE INICIO ── */
+  #portada {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--verde-oscuro) 0%, var(--verde-medio) 60%, #3da85c 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #portada::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 320px; height: 320px;
+    background: rgba(245,197,24,0.15);
+    border-radius: 50%;
+  }
+  #portada::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -60px;
+    width: 250px; height: 250px;
+    background: rgba(245,197,24,0.10);
+    border-radius: 50%;
+  }
+
+  .portada-badge {
+    background: var(--amarillo-vivo);
+    color: var(--verde-oscuro);
+    font-weight: 900;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 8px 22px;
+    border-radius: var(--radio-btn);
+    margin-bottom: 28px;
+    display: inline-block;
+  }
+
+  .portada-titulo {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    color: var(--blanco);
+    line-height: 1.2;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .portada-titulo span {
+    color: var(--amarillo-vivo);
+  }
+
+  .portada-subtitulo {
+    color: var(--verde-menta);
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    margin-bottom: 40px;
+    font-weight: 600;
+    position: relative; z-index: 1;
+  }
+
+  .portada-modulos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: center;
+    margin-bottom: 44px;
+    position: relative; z-index: 1;
+  }
+
+  .portada-chip {
+    background: rgba(255,255,255,0.15);
+    color: var(--blanco);
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: var(--radio-btn);
+    padding: 10px 22px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    backdrop-filter: blur(4px);
+  }
+
+  .portada-chip.amarillo {
+    background: rgba(245,197,24,0.25);
+    border-color: var(--amarillo-vivo);
+    color: var(--amarillo-vivo);
+  }
+
+  .btn-primario {
+    background: var(--amarillo-vivo);
+    color: var(--verde-oscuro);
+    border: none;
+    border-radius: var(--radio-btn);
+    padding: 18px 52px;
+    font-size: 1.2rem;
+    font-weight: 900;
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 8px 32px rgba(245,197,24,0.45);
+    position: relative; z-index: 1;
+  }
+  .btn-primario:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(245,197,24,0.55); }
+
+  /* ── ESTRUCTURA PRINCIPAL ── */
+  #app { display: none; }
+
+  .topbar {
+    background: var(--verde-oscuro);
+    color: var(--blanco);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 28px;
+    position: sticky;
+    top: 0; z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+  }
+
+  .topbar-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+  .topbar-logo span { color: var(--amarillo-vivo); }
+
+  .progreso-barra-cont {
+    flex: 1;
+    max-width: 320px;
+    margin: 0 24px;
+  }
+  .progreso-label {
+    font-size: 0.75rem;
+    color: var(--verde-menta);
+    margin-bottom: 5px;
+  }
+  .progreso-barra {
+    height: 8px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .progreso-fill {
+    height: 100%;
+    background: var(--amarillo-vivo);
+    border-radius: 10px;
+    transition: width .5s ease;
+  }
+
+  .topbar-nav {
+    display: flex;
+    gap: 10px;
+  }
+
+  .btn-nav {
+    background: rgba(255,255,255,0.12);
+    border: 2px solid rgba(255,255,255,0.25);
+    color: var(--blanco);
+    border-radius: var(--radio-btn);
+    padding: 8px 20px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s;
+  }
+  .btn-nav:hover { background: rgba(255,255,255,0.25); }
+  .btn-nav:disabled { opacity: 0.35; cursor: not-allowed; }
+  .btn-nav.amarillo { background: var(--amarillo-vivo); color: var(--verde-oscuro); border-color: var(--amarillo-vivo); }
+
+  /* ── SLIDE CONTAINER ── */
+  .slide-wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 36px 20px 60px;
+  }
+
+  .slide { display: none; animation: fadeIn .35s ease; }
+  .slide.activo { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+  /* ── CABECERA DE SECCIÓN ── */
+  .seccion-header {
+    background: linear-gradient(120deg, var(--verde-medio), var(--verde-claro));
+    border-radius: var(--radio);
+    padding: 28px 32px;
+    color: var(--blanco);
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .seccion-header::after {
+    content: '';
+    position: absolute; right: -30px; top: -30px;
+    width: 140px; height: 140px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 50%;
+  }
+  .seccion-num {
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--amarillo-vivo);
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+  .seccion-titulo {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+    line-height: 1.25;
+  }
+  .seccion-desc {
+    margin-top: 10px;
+    font-size: 1rem;
+    opacity: 0.88;
+    font-weight: 600;
+  }
+
+  /* ── TARJETAS ── */
+  .card {
+    background: var(--blanco);
+    border-radius: var(--radio);
+    padding: 26px 30px;
+    margin-bottom: 20px;
+    box-shadow: var(--sombra);
+    border-left: 5px solid var(--verde-claro);
+  }
+  .card.amarilla { border-left-color: var(--amarillo-vivo); }
+  .card.destaque {
+    background: var(--amarillo-claro);
+    border-left-color: var(--amarillo-vivo);
+  }
+  .card h3 {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--verde-oscuro);
+    margin-bottom: 10px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .card p, .card li { font-size: 1.05rem; line-height: 1.7; color: #444; }
+  .card ul { padding-left: 20px; }
+  .card li { margin-bottom: 6px; }
+  .emoji { font-size: 1.4rem; }
+
+  /* ── GRID 2 cols ── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 20px; }
+  @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  /* ── ACTIVIDADES ── */
+  .actividad-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--verde-medio);
+    color: var(--blanco);
+    padding: 7px 18px;
+    border-radius: var(--radio-btn);
+    font-size: 0.85rem;
+    font-weight: 800;
+    margin-bottom: 18px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .actividad-badge.amarilla { background: var(--amarillo-vivo); color: var(--verde-oscuro); }
+
+  /* ── TEST / QUIZ ── */
+  .quiz-pregunta {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--verde-oscuro);
+    margin-bottom: 18px;
+    line-height: 1.5;
+  }
+  .quiz-opciones { display: flex; flex-direction: column; gap: 12px; }
+  .quiz-opcion {
+    background: var(--blanco);
+    border: 2px solid #d0e8d8;
+    border-radius: 12px;
+    padding: 16px 20px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: border-color .2s, background .2s, transform .15s;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+  }
+  .quiz-opcion:hover:not(.bloqueada) {
+    border-color: var(--verde-claro);
+    background: var(--verde-suave);
+    transform: translateX(4px);
+  }
+  .quiz-opcion.correcta { background: #d4edda; border-color: var(--verde-claro); }
+  .quiz-opcion.incorrecta { background: #fde8e8; border-color: #e87070; }
+  .quiz-opcion.bloqueada { cursor: default; }
+  .quiz-num {
+    width: 34px; height: 34px;
+    background: var(--verde-suave);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900;
+    font-size: 0.9rem;
+    color: var(--verde-oscuro);
+    flex-shrink: 0;
+  }
+  .quiz-feedback {
+    margin-top: 16px;
+    padding: 16px 20px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    display: none;
+  }
+  .quiz-feedback.correcto { background: #d4edda; color: var(--verde-oscuro); border: 2px solid var(--verde-claro); }
+  .quiz-feedback.incorrecto { background: #fde8e8; color: #b33; border: 2px solid #e87070; }
+  .quiz-feedback.visible { display: block; }
+
+  .btn-siguiente-quiz {
+    margin-top: 14px;
+    background: var(--verde-medio);
+    color: var(--blanco);
+    border: none;
+    border-radius: var(--radio-btn);
+    padding: 14px 36px;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: none;
+    transition: background .2s;
+  }
+  .btn-siguiente-quiz.visible { display: inline-block; }
+  .btn-siguiente-quiz:hover { background: var(--verde-oscuro); }
+
+  /* ── CASO PRÁCTICO ── */
+  .caso-box {
+    background: linear-gradient(135deg, var(--verde-suave), var(--amarillo-claro));
+    border: 2px dashed var(--verde-claro);
+    border-radius: var(--radio);
+    padding: 24px 28px;
+    margin-bottom: 20px;
+  }
+  .caso-box h4 { color: var(--verde-oscuro); font-size: 1rem; font-weight: 900; margin-bottom: 8px; }
+  .caso-box p { font-size: 1rem; line-height: 1.65; color: #444; }
+
+  .textarea-practica {
+    width: 100%;
+    background: var(--blanco);
+    border: 2px solid #c5dfc8;
+    border-radius: 12px;
+    padding: 16px;
+    font-size: 1rem;
+    font-family: 'Nunito', sans-serif;
+    color: var(--gris-texto);
+    resize: vertical;
+    min-height: 100px;
+    transition: border-color .2s;
+    margin-bottom: 14px;
+  }
+  .textarea-practica:focus { outline: none; border-color: var(--verde-medio); }
+
+  .btn-ver-respuesta {
+    background: var(--amarillo-vivo);
+    color: var(--verde-oscuro);
+    border: none;
+    border-radius: var(--radio-btn);
+    padding: 12px 32px;
+    font-size: 0.95rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform .2s;
+  }
+  .btn-ver-respuesta:hover { transform: translateY(-2px); }
+
+  .respuesta-modelo {
+    background: var(--verde-suave);
+    border-left: 4px solid var(--verde-claro);
+    border-radius: 0 12px 12px 0;
+    padding: 18px 22px;
+    margin-top: 16px;
+    display: none;
+    font-size: 0.98rem;
+    line-height: 1.7;
+    color: var(--verde-oscuro);
+  }
+  .respuesta-modelo.visible { display: block; }
+  .respuesta-modelo strong { font-weight: 900; }
+
+  /* ── ORDENAR ── */
+  .orden-item {
+    background: var(--blanco);
+    border: 2px solid #d0e8d8;
+    border-radius: 12px;
+    padding: 14px 20px;
+    margin-bottom: 10px;
+    cursor: grab;
+    font-size: 1rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: box-shadow .2s, transform .2s;
+    user-select: none;
+  }
+  .orden-item:hover { box-shadow: var(--sombra); transform: scale(1.01); }
+  .orden-item.dragging { opacity: 0.45; transform: scale(0.97); }
+  .orden-num {
+    width: 30px; height: 30px;
+    background: var(--amarillo-calido);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 0.9rem; color: var(--verde-oscuro);
+    flex-shrink: 0;
+  }
+
+  .btn-comprobar {
+    background: var(--verde-medio);
+    color: var(--blanco);
+    border: none;
+    border-radius: var(--radio-btn);
+    padding: 13px 34px;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background .2s;
+  }
+  .btn-comprobar:hover { background: var(--verde-oscuro); }
+
+  .orden-resultado {
+    margin-top: 14px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    display: none;
+  }
+  .orden-resultado.visible { display: block; }
+  .orden-resultado.bien { background: #d4edda; color: var(--verde-oscuro); border: 2px solid var(--verde-claro); }
+  .orden-resultado.mal { background: #fff3cc; color: #7a6000; border: 2px solid var(--amarillo-vivo); }
+
+  /* ── COMPLETAR FRASE ── */
+  .frase-completar {
+    background: var(--blanco);
+    border-radius: var(--radio);
+    padding: 24px 28px;
+    box-shadow: var(--sombra);
+    margin-bottom: 18px;
+  }
+  .frase-completar p { font-size: 1.1rem; line-height: 2; font-weight: 600; }
+  .hueco {
+    display: inline-block;
+    min-width: 130px;
+    border-bottom: 3px solid var(--verde-medio);
+    background: var(--verde-suave);
+    border-radius: 6px 6px 0 0;
+    padding: 2px 10px;
+    margin: 0 4px;
+    font-weight: 800;
+    color: var(--verde-oscuro);
+    cursor: pointer;
+    transition: background .2s;
+    text-align: center;
+  }
+  .hueco:hover { background: var(--verde-menta); }
+  .hueco.relleno { background: var(--amarillo-calido); border-bottom-color: var(--amarillo-vivo); }
+  .hueco.correcto-hueco { background: #c8f7d5; border-bottom-color: var(--verde-claro); }
+  .hueco.incorrecto-hueco { background: #fde8e8; border-bottom-color: #e87070; }
+
+  .opciones-hueco {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px;
+  }
+  .chip-opcion {
+    background: var(--verde-suave);
+    border: 2px solid var(--verde-claro);
+    color: var(--verde-oscuro);
+    border-radius: var(--radio-btn);
+    padding: 8px 20px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background .2s, transform .15s;
+  }
+  .chip-opcion:hover { background: var(--verde-menta); transform: scale(1.04); }
+  .chip-opcion.usada { opacity: 0.35; cursor: not-allowed; pointer-events: none; }
+
+  /* ── REFLEXIÓN FINAL ── */
+  .estrellas { display: flex; gap: 12px; font-size: 2.2rem; cursor: pointer; margin-bottom: 16px; }
+  .estrella { transition: transform .2s; filter: grayscale(1) opacity(.5); }
+  .estrella.activa { filter: none; transform: scale(1.15); }
+
+  /* ── RESUMEN ── */
+  .resumen-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--blanco);
+    border-radius: 14px;
+    padding: 18px 22px;
+    margin-bottom: 14px;
+    box-shadow: var(--sombra);
+    border-left: 4px solid var(--amarillo-vivo);
+  }
+  .resumen-icono { font-size: 1.8rem; }
+  .resumen-texto h4 { font-weight: 800; color: var(--verde-oscuro); font-size: 1rem; }
+  .resumen-texto p { font-size: 0.93rem; color: #555; margin-top: 3px; }
+
+  /* ── PANTALLA FINAL ── */
+  #pantalla-final {
+    display: none;
+    background: linear-gradient(135deg, var(--verde-oscuro), var(--verde-medio));
+    min-height: 100vh;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 40px 24px;
+  }
+  #pantalla-final.visible { display: flex; }
+
+  .final-trofeo { font-size: 5rem; margin-bottom: 20px; animation: bounce 1.2s infinite alternate; }
+  @keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-14px); } }
+  .final-titulo { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--amarillo-vivo); margin-bottom: 14px; }
+  .final-subtitulo { color: var(--verde-menta); font-size: 1.1rem; max-width: 420px; margin-bottom: 36px; line-height: 1.6; }
+
+  /* Puntuación */
+  .puntos-box {
+    background: rgba(255,255,255,0.1);
+    border: 2px solid var(--amarillo-vivo);
+    border-radius: var(--radio);
+    padding: 20px 40px;
+    color: var(--blanco);
+    margin-bottom: 30px;
+  }
+  .puntos-num { font-size: 3rem; font-weight: 900; color: var(--amarillo-vivo); }
+  .puntos-label { font-size: 0.9rem; color: var(--verde-menta); }
+
+  .btn-reiniciar {
+    background: var(--amarillo-vivo);
+    color: var(--verde-oscuro);
+    border: none;
+    border-radius: var(--radio-btn);
+    padding: 16px 44px;
+    font-size: 1.1rem;
+    font-weight: 900;
+    cursor: pointer;
+    transition: transform .2s;
+  }
+  .btn-reiniciar:hover { transform: translateY(-3px); }
+
+  /* timer mini */
+  .timer-mini {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(245,197,24,0.15);
+    border: 1.5px solid var(--amarillo-vivo);
+    border-radius: var(--radio-btn);
+    padding: 5px 14px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--amarillo-vivo);
+    margin-bottom: 16px;
+  }
+
+  hr.sep { border: none; border-top: 2px dashed #cde5d2; margin: 24px 0; }
+
+  /* Scroll hint */
+  .scroll-hint { text-align: center; color: #aaa; font-size: 0.85rem; margin-top: 40px; }
+
+  /* ── BOTÓN QR EN PORTADA ── */
+  .btn-qr {
+    background: rgba(255,255,255,0.15);
+    border: 2px solid rgba(255,255,255,0.5);
+    color: var(--blanco);
+    border-radius: var(--radio-btn);
+    padding: 13px 32px;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 16px;
+    transition: background .2s, transform .2s;
+    backdrop-filter: blur(6px);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    position: relative; z-index: 1;
+  }
+  .btn-qr:hover { background: rgba(255,255,255,0.28); transform: translateY(-2px); }
+
+  /* ── MODAL QR ── */
+  #modal-qr {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.65);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  #modal-qr.abierto { display: flex; }
+
+  .modal-caja {
+    background: var(--blanco);
+    border-radius: 24px;
+    padding: 36px 32px 30px;
+    max-width: 480px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    animation: popIn .3s cubic-bezier(.34,1.56,.64,1);
+  }
+  @keyframes popIn { from { transform: scale(.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+  .modal-cerrar {
+    position: absolute;
+    top: 14px; right: 18px;
+    background: none;
+    border: none;
+    font-size: 1.6rem;
+    cursor: pointer;
+    color: #999;
+    line-height: 1;
+    transition: color .2s;
+  }
+  .modal-cerrar:hover { color: var(--verde-oscuro); }
+
+  .modal-titulo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--verde-oscuro);
+    margin-bottom: 6px;
+  }
+  .modal-subtitulo {
+    font-size: 0.9rem;
+    color: #777;
+    margin-bottom: 22px;
+    line-height: 1.5;
+  }
+
+  /* Campo URL editable */
+  .url-campo {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    align-items: center;
+  }
+  .url-input {
+    flex: 1;
+    border: 2px solid #c5dfc8;
+    border-radius: 12px;
+    padding: 11px 16px;
+    font-size: 0.9rem;
+    font-family: 'Nunito', sans-serif;
+    color: var(--gris-texto);
+    transition: border-color .2s;
+  }
+  .url-input:focus { outline: none; border-color: var(--verde-medio); }
+  .btn-generar {
+    background: var(--verde-medio);
+    color: var(--blanco);
+    border: none;
+    border-radius: 12px;
+    padding: 11px 20px;
+    font-weight: 800;
+    font-size: 0.88rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background .2s;
+  }
+  .btn-generar:hover { background: var(--verde-oscuro); }
+
+  /* Contenedor del QR */
+  #qr-render {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 18px;
+    width: 180px; height: 180px;
+    border: 3px solid var(--verde-suave);
+    border-radius: 16px;
+    background: var(--blanco);
+    overflow: hidden;
+  }
+  #qr-render canvas, #qr-render img { border-radius: 10px; }
+
+  .qr-placeholder {
+    color: #bbb;
+    font-size: 0.85rem;
+    text-align: center;
+    padding: 12px;
+    line-height: 1.5;
+  }
+
+  .url-mostrada {
+    font-size: 0.78rem;
+    color: #888;
+    word-break: break-all;
+    margin-bottom: 16px;
+    background: var(--gris-suave);
+    border-radius: 8px;
+    padding: 8px 12px;
+    display: none;
+  }
+  .url-mostrada.visible { display: block; }
+
+  /* Instrucciones modo local */
+  .local-box {
+    background: var(--amarillo-claro);
+    border: 2px solid var(--amarillo-vivo);
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin-top: 14px;
+    text-align: left;
+  }
+  .local-box h5 {
+    color: var(--verde-oscuro);
+    font-size: 0.88rem;
+    font-weight: 900;
+    margin-bottom: 8px;
+  }
+  .local-box ol {
+    padding-left: 18px;
+    font-size: 0.83rem;
+    color: #555;
+    line-height: 1.7;
+  }
+  .local-box strong { color: var(--verde-oscuro); }
+
+  .tabs-modal {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    background: var(--gris-suave);
+    border-radius: 12px;
+    padding: 5px;
+  }
+  .tab-btn {
+    flex: 1;
+    border: none;
+    background: transparent;
+    border-radius: 9px;
+    padding: 9px 12px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    color: #888;
+    transition: background .2s, color .2s;
+  }
+  .tab-btn.activo { background: var(--blanco); color: var(--verde-oscuro); box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+
+  .tab-contenido { display: none; }
+  .tab-contenido.activo { display: block; }
+
+  /* ── BOTÓN QR PORTADA ── */
+  .btn-qr {
+    background: rgba(255,255,255,0.15);
+    border: 2px solid rgba(255,255,255,0.4);
+    color: var(--blanco);
+    border-radius: var(--radio-btn);
+    padding: 13px 34px;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 16px;
+    transition: background .2s, transform .2s;
+    position: relative; z-index: 1;
+    backdrop-filter: blur(4px);
+  }
+  .btn-qr:hover { background: rgba(255,255,255,0.28); transform: translateY(-2px); }
+
+  /* ── MODAL QR ── */
+  #modal-qr {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    backdrop-filter: blur(3px);
+  }
+  #modal-qr.abierto { display: flex; }
+
+  .modal-caja {
+    background: var(--blanco);
+    border-radius: 22px;
+    padding: 30px 28px;
+    max-width: 420px;
+    width: 100%;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+    text-align: center;
+    animation: fadeIn .25s ease;
+  }
+
+  .modal-cerrar {
+    position: absolute;
+    top: 14px; right: 16px;
+    background: var(--gris-suave);
+    border: none;
+    border-radius: 50%;
+    width: 32px; height: 32px;
+    font-size: 1rem;
+    cursor: pointer;
+    color: #888;
+    font-weight: 700;
+  }
+  .modal-cerrar:hover { background: #e0e0e0; }
+
+  .modal-titulo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--verde-oscuro);
+    margin-bottom: 6px;
+    font-weight: 700;
+  }
+  .modal-subtitulo {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 22px;
+    line-height: 1.5;
+  }
+
+  #qr-render {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 170px;
+    margin: 14px auto;
+    background: var(--gris-suave);
+    border-radius: 16px;
+    border: 2px dashed #c5dfc8;
+    padding: 16px;
+  }
+  #qr-render canvas, #qr-render img { border-radius: 8px; }
+
+  .qr-placeholder {
+    color: #aaa;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    font-weight: 600;
+  }
+
+  .url-campo {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .url-input {
+    flex: 1;
+    border: 2px solid #d0e8d8;
+    border-radius: 10px;
+    padding: 10px 13px;
+    font-size: 0.88rem;
+    font-family: 'Nunito', sans-serif;
+    color: var(--gris-texto);
+  }
+  .url-input:focus { outline: none; border-color: var(--verde-medio); }
+
+  .btn-generar {
+    background: var(--verde-medio);
+    color: var(--blanco);
+    border: none;
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-size: 0.88rem;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background .2s;
+  }
+  .btn-generar:hover { background: var(--verde-oscuro); }
+
+  /* QR en topbar (icono rápido) */
+  .btn-qr-topbar {
+    background: rgba(255,255,255,0.12);
+    border: 2px solid rgba(255,255,255,0.25);
+    color: var(--blanco);
+    border-radius: var(--radio-btn);
+    padding: 7px 14px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s;
+  }
+  .btn-qr-topbar:hover { background: rgba(255,255,255,0.25); }
+</style>
+</head>
+<body>
+
+<!-- ════════════ PORTADA ════════════ -->
+<div id="portada">
+  <div class="portada-badge">📱 Curso IA · Módulo 2</div>
+  <h1 class="portada-titulo">La IA como tu experto en<br><span>Salud y Bienestar</span></h1>
+  <p class="portada-subtitulo">Actividades prácticas para la sesión de hoy</p>
+  <div class="portada-modulos">
+    <span class="portada-chip">📊 Informes médicos</span>
+    <span class="portada-chip amarillo">🥗 Menús saludables</span>
+    <span class="portada-chip">🧠 Test de comprensión</span>
+    <span class="portada-chip amarillo">💡 Casos reales</span>
+  </div>
+  <button class="btn-primario" onclick="iniciar()">¡Empezamos! →</button>
+  <button class="btn-qr" onclick="abrirQR()">📱 Código QR para alumnos</button>
+</div>
+
+<!-- ════════════ APP ════════════ -->
+<div id="app">
+  <div class="topbar">
+    <div class="topbar-logo">IA<span>+55</span></div>
+    <div class="progreso-barra-cont">
+      <div class="progreso-label" id="prog-label">Actividad 1 de 7</div>
+      <div class="progreso-barra"><div class="progreso-fill" id="prog-fill" style="width:14%"></div></div>
+    </div>
+    <div class="topbar-nav">
+      <button class="btn-qr-topbar" onclick="abrirQR()">📱 QR</button>
+      <button class="btn-nav" id="btn-ant" onclick="slide(-1)" disabled>← Atrás</button>
+      <button class="btn-nav amarillo" id="btn-sig" onclick="slide(1)">Siguiente →</button>
+    </div>
+  </div>
+
+  <div class="slide-wrap">
+
+    <!-- ══ SLIDE 1 · Intro ══ -->
+    <div class="slide activo" id="s0">
+      <div class="seccion-header">
+        <div class="seccion-num">Bienvenida al módulo práctico</div>
+        <h2 class="seccion-titulo">¿Para qué sirve la IA en salud?</h2>
+        <p class="seccion-desc">Antes de practicar, recordemos los usos más importantes</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3><span class="emoji">📋</span> Entender informes</h3>
+          <p>Analíticas, diagnósticos y resultados médicos explicados en lenguaje sencillo, sin tecnicismos innecesarios.</p>
+        </div>
+        <div class="card amarilla">
+          <h3><span class="emoji">🥗</span> Menús personalizados</h3>
+          <p>Sugerencias adaptadas a tu edad, gustos, alergias y condiciones de salud específicas.</p>
+        </div>
+        <div class="card">
+          <h3><span class="emoji">💊</span> Recordatorios y hábitos</h3>
+          <p>Organizar medicación, ejercicio físico y rutinas de bienestar diarias de forma sencilla.</p>
+        </div>
+        <div class="card amarilla">
+          <h3><span class="emoji">🔍</span> Búsqueda de información</h3>
+          <p>Encontrar respuestas fiables sobre síntomas, tratamientos o dudas de salud sin perderse.</p>
+        </div>
+      </div>
+      <div class="card destaque">
+        <h3><span class="emoji">⚠️</span> Recuerda siempre</h3>
+        <p>La IA es un <strong>apoyo informativo</strong>, nunca sustituye al médico. Ante cualquier duda de salud, consulta siempre a tu profesional sanitario.</p>
+      </div>
+    </div>
+
+    <!-- ══ SLIDE 2 · Quiz 1 ══ -->
+    <div class="slide" id="s1">
+      <div class="seccion-header">
+        <div class="seccion-num">Actividad 1 · Test rápido</div>
+        <h2 class="seccion-titulo">¿Cuánto sabes ya?</h2>
+        <p class="seccion-desc">Elige la respuesta que te parezca correcta</p>
+      </div>
+      <div class="timer-mini">⏱ ~10 minutos</div>
+
+      <div id="quiz1"></div>
+    </div>
+
+    <!-- ══ SLIDE 3 · Informe médico ══ -->
+    <div class="slide" id="s2">
+      <div class="seccion-header">
+        <div class="seccion-num">Actividad 2 · Caso práctico</div>
+        <h2 class="seccion-titulo">Entender una analítica</h2>
+        <p class="seccion-desc">Simula cómo pedirle a la IA que te explique un resultado médico</p>
+      </div>
+      <div class="timer-mini">⏱ ~15 minutos</div>
+
+      <div class="caso-box">
+        <h4>📄 Situación real</h4>
+        <p>Has recibido los resultados de tu analítica anual. El médico menciona que tienes el <strong>colesterol LDL en 145 mg/dL</strong> y la <strong>glucosa en 108 mg/dL</strong>. No entiendes bien qué significa. Decides preguntarle a la IA.</p>
+      </div>
+
+      <div class="card">
+        <h3><span class="emoji">✍️</span> Tu turno: escribe el prompt</h3>
+        <p style="margin-bottom:14px;">¿Cómo le pedirías a la IA que te explique estos valores? Escríbelo en el recuadro de abajo (no hace falta que sea perfecto, ¡experimenta!):</p>
+        <textarea class="textarea-practica" id="prompt1" placeholder="Ejemplo: &quot;Tengo colesterol LDL de 145 y glucosa 108, ¿es peligroso? Explícamelo como si tuviera 60 años sin conocimientos médicos...&quot;"></textarea>
+        <button class="btn-ver-respuesta" onclick="verRespuesta('r1')">Ver respuesta modelo 👀</button>
+        <div class="respuesta-modelo" id="r1">
+          <strong>✅ Ejemplo de prompt bien hecho:</strong><br><br>
+          <em>"Soy una persona de 62 años y tengo estos resultados de analítica: colesterol LDL 145 mg/dL y glucosa 108 mg/dL. ¿Qué significan estos valores? ¿Son normales para mi edad? ¿Qué debería preguntar a mi médico?"</em><br><br>
+          <strong>¿Por qué es bueno?</strong> Menciona la edad, los valores exactos y hace preguntas concretas. Esto ayuda a la IA a dar una respuesta más precisa y útil.
+        </div>
+      </div>
+
+      <div class="card amarilla">
+        <h3><span class="emoji">💡</span> Consejo clave</h3>
+        <ul>
+          <li>Cuanta más información das, mejor respuesta obtienes</li>
+          <li>Puedes pedir que "lo explique sin tecnicismos"</li>
+          <li>Pregunta también qué debes <strong>consultar al médico</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ══ SLIDE 4 · Ordenar pasos ══ -->
+    <div class="slide" id="s3">
+      <div class="seccion-header">
+        <div class="seccion-num">Actividad 3 · Ordenar pasos</div>
+        <h2 class="seccion-titulo">¿Cómo usar la IA con tu médico?</h2>
+        <p class="seccion-desc">Arrastra y ordena los pasos en el orden correcto</p>
+      </div>
+      <div class="timer-mini">⏱ ~10 minutos</div>
+
+      <div class="card">
+        <h3><span class="emoji">🔀</span> Pon en orden estos pasos</h3>
+        <p style="margin-bottom:18px; font-size:0.95rem;">Arrastra los bloques para ordenarlos correctamente:</p>
+        <div id="lista-orden">
+          <div class="orden-item" draggable="true" data-id="3"><span class="orden-num">?</span> Llevar las preguntas al médico y consultar las dudas</div>
+          <div class="orden-item" draggable="true" data-id="1"><span class="orden-num">?</span> Recibir el informe o resultado médico</div>
+          <div class="orden-item" draggable="true" data-id="4"><span class="orden-num">?</span> Anotar lo más importante que te ha explicado el médico</div>
+          <div class="orden-item" draggable="true" data-id="2"><span class="orden-num">?</span> Preguntarle a la IA qué significa y qué dudas podrías tener</div>
+        </div>
+        <button class="btn-comprobar" onclick="comprobarOrden()">Comprobar orden ✓</button>
+        <div class="orden-resultado" id="res-orden"></div>
+      </div>
+    </div>
+
+    <!-- ══ SLIDE 5 · Menús saludables ══ -->
+    <div class="slide" id="s4">
+      <div class="seccion-header">
+        <div class="seccion-num">Actividad 4 · Menús con IA</div>
+        <h2 class="seccion-titulo">Crear un menú saludable</h2>
+        <p class="seccion-desc">Practica cómo pedirle a la IA una sugerencia de alimentación</p>
+      </div>
+      <div class="timer-mini">⏱ ~15 minutos</div>
+
+      <div class="caso-box">
+        <h4>🧑‍🍳 Escenario</h4>
+        <p>Marta, 63 años, tiene diabetes tipo 2 y colesterol alto. Le gustan las verduras pero no le gusta el pescado azul. Quiere un menú para una semana que sea fácil de preparar.</p>
+      </div>
+
+      <div class="card">
+        <h3><span class="emoji">✍️</span> Diseña el prompt para Marta</h3>
+        <p style="margin-bottom:14px;">¿Cómo le pedirías a la IA el menú para esta situación? Recuerda incluir todos los datos relevantes:</p>
+        <textarea class="textarea-practica" id="prompt2" placeholder="Escribe aquí tu prompt para la IA..."></textarea>
+        <button class="btn-ver-respuesta" onclick="verRespuesta('r2')">Ver prompt modelo 👀</button>
+        <div class="respuesta-modelo" id="r2">
+          <strong>✅ Prompt modelo:</strong><br><br>
+          <em>"Crea un menú semanal para una mujer de 63 años con diabetes tipo 2 y colesterol alto. No le gusta el pescado azul. Prefiere recetas sencillas, de menos de 30 minutos. Incluye desayuno, comida y cena. Usa alimentos de temporada y fáciles de encontrar en España."</em><br><br>
+          <strong>Claves del buen prompt:</strong> edad + condiciones de salud + preferencias + restricciones + tiempo disponible + contexto (España).
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3><span class="emoji">✅</span> Incluye siempre</h3>
+          <ul>
+            <li>Edad y sexo</li>
+            <li>Enfermedades o condiciones</li>
+            <li>Alimentos que no gustan o alergias</li>
+            <li>Tiempo para cocinar</li>
+          </ul>
+        </div>
+        <div class="card amarilla">
+          <h3><span class="emoji">❌</span> Evita decir solo</h3>
+          <ul>
+            <li>"Hazme un menú saludable"</li>
+            <li>"Dame recetas para la diabetes"</li>
+            <li>Prompts muy genéricos sin datos</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SLIDE 6 · Completar frases ══ -->
+    <div class="slide" id="s5">
+      <div class="seccion-header">
+        <div class="seccion-num">Actividad 5 · Completar frases</div>
+        <h2 class="seccion-titulo">¿Lo has entendido?</h2>
+        <p class="seccion-desc">Completa las frases con la palabra o concepto correcto</p>
+      </div>
+      <div class="timer-mini">⏱ ~10 minutos</div>
+
+      <div id="completar-area"></div>
+      <button class="btn-comprobar" onclick="comprobarHuecos()" style="margin-top:4px;">Comprobar respuestas ✓</button>
+      <div class="orden-resultado" id="res-huecos" style="margin-top:14px;"></div>
+    </div>
+
+    <!-- ══ SLIDE 7 · Quiz final ══ -->
+    <div class="slide" id="s6">
+      <div class="seccion-header">
+        <div class="seccion-num">Actividad 6 · Quiz final</div>
+        <h2 class="seccion-titulo">Consolida lo aprendido</h2>
+        <p class="seccion-desc">3 preguntas para cerrar la sesión</p>
+      </div>
+      <div class="timer-mini">⏱ ~10 minutos</div>
+      <div id="quiz2"></div>
+    </div>
+
+    <!-- ══ SLIDE 8 · Reflexión ══ -->
+    <div class="slide" id="s7">
+      <div class="seccion-header">
+        <div class="seccion-num">Para cerrar · Reflexión</div>
+        <h2 class="seccion-titulo">¿Cómo te has sentido?</h2>
+        <p class="seccion-desc">Antes de la parte teórica, un momento de reflexión personal</p>
+      </div>
+
+      <div class="card">
+        <h3><span class="emoji">⭐</span> Valora la sesión práctica</h3>
+        <p style="margin-bottom:16px;">¿Qué nota le darías a estas actividades?</p>
+        <div class="estrellas" id="estrellas">
+          <span class="estrella" data-v="1" onclick="valorar(1)">⭐</span>
+          <span class="estrella" data-v="2" onclick="valorar(2)">⭐</span>
+          <span class="estrella" data-v="3" onclick="valorar(3)">⭐</span>
+          <span class="estrella" data-v="4" onclick="valorar(4)">⭐</span>
+          <span class="estrella" data-v="5" onclick="valorar(5)">⭐</span>
+        </div>
+        <p id="valoracion-texto" style="color:var(--verde-medio); font-weight:700; font-size:0.95rem; min-height:22px;"></p>
+      </div>
+
+      <div class="card amarilla">
+        <h3><span class="emoji">💬</span> ¿Con qué te quedas?</h3>
+        <p style="margin-bottom:12px;">Escribe una cosa que hayas aprendido hoy que no sabías antes:</p>
+        <textarea class="textarea-practica" placeholder="Hoy he aprendido que..." style="min-height:80px;"></textarea>
+      </div>
+
+      <div class="card destaque">
+        <h3><span class="emoji">📌</span> Resumen de lo practicado hoy</h3>
+      </div>
+      <div class="resumen-item"><span class="resumen-icono">📊</span><div class="resumen-texto"><h4>Informes y analíticas</h4><p>Cómo pedir a la IA que explique resultados médicos con prompts detallados</p></div></div>
+      <div class="resumen-item"><span class="resumen-icono">🥗</span><div class="resumen-texto"><h4>Menús personalizados</h4><p>Construir prompts con datos concretos: edad, condiciones, gustos y tiempo</p></div></div>
+      <div class="resumen-item"><span class="resumen-icono">🔢</span><div class="resumen-texto"><h4>Proceso correcto</h4><p>El orden adecuado para integrar la IA en las consultas médicas del día a día</p></div></div>
+      <div class="resumen-item"><span class="resumen-icono">⚠️</span><div class="resumen-texto"><h4>Límites de la IA</h4><p>Siempre informativa, nunca diagnóstica. El médico sigue siendo imprescindible</p></div></div>
+
+      <div style="text-align:center; margin-top:30px;">
+        <button class="btn-primario" onclick="mostrarFinal()">🎉 Ver mi resultado final</button>
+      </div>
+    </div>
+
+  </div><!-- /slide-wrap -->
+</div><!-- /app -->
+
+<!-- ════════════ PANTALLA FINAL ════════════ -->
+<div id="pantalla-final">
+  <div class="final-trofeo">🏆</div>
+  <h2 class="final-titulo">¡Sesión completada!</h2>
+  <p class="final-subtitulo">Has completado todas las actividades prácticas del módulo de Salud y Bienestar. ¡Muy bien hecho!</p>
+  <div class="puntos-box">
+    <div class="puntos-num" id="puntos-finales">—</div>
+    <div class="puntos-label">puntos obtenidos en los tests</div>
+  </div>
+  <p style="color:var(--verde-menta); margin-bottom:30px;">Ahora toca la parte teórica con el formador/a 📚</p>
+  <button class="btn-reiniciar" onclick="reiniciar()">↩ Volver al inicio</button>
+</div>
+
+<!-- ════════════ MODAL QR ════════════ -->
+<div id="modal-qr">
+  <div class="modal-caja">
+    <button class="modal-cerrar" onclick="cerrarQR()">✕</button>
+    <div class="modal-titulo">📱 Acceso desde móvil</div>
+    <p class="modal-subtitulo">Los alumnos escanean el código y siguen las actividades desde su teléfono</p>
+
+    <div class="tabs-modal">
+      <button class="tab-btn activo" onclick="cambiarTab('web')">🌐 Tengo URL web</button>
+      <button class="tab-btn" onclick="cambiarTab('local')">💻 Uso local (clase)</button>
+    </div>
+
+    <!-- TAB WEB -->
+    <div class="tab-contenido activo" id="tab-web">
+      <div class="url-campo">
+        <input class="url-input" type="url" id="url-input" placeholder="https://tudominio.com/curso-ia.html" oninput="limpiarQR()" />
+        <button class="btn-generar" onclick="generarQR()">Generar QR</button>
+      </div>
+      <div id="qr-render">
+        <div class="qr-placeholder">Escribe la URL y pulsa<br>«Generar QR»</div>
+      </div>
+      <div class="url-mostrada" id="url-mostrada"></div>
+      <p style="font-size:0.78rem; color:#aaa; margin-top:8px;">El QR apunta a la URL que introduzcas. Cámbiala cuando subas el archivo a tu plataforma.</p>
+    </div>
+
+    <!-- TAB LOCAL -->
+    <div class="tab-contenido" id="tab-local">
+      <div style="font-size:2.5rem; margin-bottom:10px;">💻</div>
+      <p style="font-size:0.92rem; color:#555; margin-bottom:14px; line-height:1.6;">En modo local el archivo vive en <strong>tu ordenador</strong>, así que los móviles necesitan estar en la <strong>misma red WiFi</strong> del aula.</p>
+      <div class="local-box">
+        <h5>📋 Pasos para el formador/a:</h5>
+        <ol>
+          <li>Abre el archivo en tu ordenador</li>
+          <li>Busca la <strong>IP local</strong> de tu equipo<br><em>(Windows: cmd → ipconfig · Mac: Sistema → Red)</em></li>
+          <li>La URL será algo como:<br><strong>http://192.168.1.XX/curso-ia.html</strong></li>
+          <li>Pega esa URL en la pestaña «Tengo URL web»</li>
+          <li>O usa una herramienta como <strong>Live Server</strong> (VS Code) o <strong>ngrok</strong> para compartir fácilmente</li>
+        </ol>
+      </div>
+      <div class="local-box" style="margin-top:10px; background:var(--verde-suave); border-color:var(--verde-claro);">
+        <h5>🚀 Opción más sencilla:</h5>
+        <ol>
+          <li>Sube el archivo a <strong>Google Drive</strong></li>
+          <li>Compártelo como «Cualquiera con el enlace puede ver»</li>
+          <li>Copia el enlace y genéralo como QR en la otra pestaña</li>
+        </ol>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ─────────────── DATOS ───────────────
+const Q1 = [
+  {
+    p: "¿Cuál de estas frases describe MEJOR el uso correcto de la IA para la salud?",
+    opciones: [
+      "La IA puede diagnosticar enfermedades sin necesidad de ir al médico",
+      "La IA ayuda a entender información médica y preparar preguntas para el médico",
+      "La IA solo sirve para buscar recetas de cocina",
+      "La IA siempre da información médica incorrecta"
+    ],
+    correcta: 1,
+    feedback_ok: "✅ ¡Correcto! La IA es una herramienta de apoyo informativo, no un sustituto del profesional médico.",
+    feedback_mal: "❌ No exactamente. La IA nos ayuda a comprender información y preparar preguntas, pero el diagnóstico siempre es del médico."
+  },
+  {
+    p: "Para obtener una buena sugerencia de menú saludable de la IA, ¿qué es más importante incluir en tu petición?",
+    opciones: [
+      "Solo decir 'hazme un menú saludable'",
+      "Tu edad, condiciones de salud, preferencias y alergias",
+      "El nombre de tu médico y su teléfono",
+      "La lista de la compra de la semana pasada"
+    ],
+    correcta: 1,
+    feedback_ok: "✅ ¡Exacto! Cuanta más información relevante des, más personalizada y útil será la respuesta.",
+    feedback_mal: "❌ Lo más útil es dar contexto personal: edad, condiciones de salud, gustos y restricciones alimentarias."
+  },
+  {
+    p: "Si la IA te explica que un valor de tu analítica es 'ligeramente elevado', ¿qué deberías hacer?",
+    opciones: [
+      "Automedicarse con lo que recomiende la IA",
+      "Ignorar el resultado porque la IA no es médico",
+      "Usar esa información para preparar preguntas específicas para tu médico",
+      "Compartirlo en redes sociales para que otros opinen"
+    ],
+    correcta: 2,
+    feedback_ok: "✅ ¡Perfecto! La IA te ayuda a entender y preparar la consulta médica, no a tomar decisiones clínicas.",
+    feedback_mal: "❌ La actitud correcta es usar la información de la IA para preparar una consulta médica bien fundamentada."
+  }
+];
+
+const Q2 = [
+  {
+    p: "¿Cuál es la principal LIMITACIÓN de la IA en temas de salud?",
+    opciones: [
+      "No puede leer texto en español",
+      "No tiene acceso a internet",
+      "No conoce tu historial médico completo ni puede realizar una exploración física",
+      "Solo funciona con recetas de cocina"
+    ],
+    correcta: 2,
+    feedback_ok: "✅ Exacto. La IA no tiene acceso a tu historia clínica real ni puede examinarte, por eso no puede diagnosticar.",
+    feedback_mal: "❌ La limitación clave es que la IA no conoce tu historial médico completo ni puede explorarte físicamente."
+  },
+  {
+    p: "¿Cuál de estos prompts para pedir un menú obtendrá una respuesta MÁS útil?",
+    opciones: [
+      "Dame un menú sano",
+      "Necesito recetas",
+      "Soy mujer de 65 años con hipertensión y no me gusta el cerdo. Haz un menú semanal para la cena, con ingredientes fáciles de encontrar en España",
+      "¿Qué como hoy?"
+    ],
+    correcta: 2,
+    feedback_ok: "✅ ¡Muy bien! El prompt detallado con datos personales, condiciones y contexto produce siempre mejores resultados.",
+    feedback_mal: "❌ Un prompt con detalles concretos (edad, condición de salud, preferencias) da resultados mucho más útiles."
+  },
+  {
+    p: "¿Qué herramienta de IA usarías para que te explique el significado de 'creatinina elevada' en tu analítica?",
+    opciones: [
+      "Una hoja de cálculo",
+      "Un asistente de IA como ChatGPT o Claude",
+      "El traductor de Google",
+      "Una calculadora"
+    ],
+    correcta: 1,
+    feedback_ok: "✅ ¡Correcto! Los asistentes de IA como Claude o ChatGPT son perfectos para explicar términos médicos en lenguaje sencillo.",
+    feedback_mal: "❌ Para entender términos médicos, lo más útil es un asistente de IA como Claude o ChatGPT."
+  }
+];
+
+const HUECOS = [
+  {
+    texto: "La IA es una herramienta de apoyo ___ pero nunca sustituye al ___.",
+    huecos: ["informativo", "médico"],
+    opciones: ["informativo", "médico", "decorativo", "cocinero"]
+  },
+  {
+    texto: "Para pedir un menú personalizado, es importante incluir la ___ y las condiciones de ___.",
+    huecos: ["edad", "salud"],
+    opciones: ["edad", "salud", "dirección", "clima"]
+  },
+  {
+    texto: "Cuanto más ___ sea el prompt, más ___ será la respuesta de la IA.",
+    huecos: ["detallado", "útil"],
+    opciones: ["detallado", "útil", "corto", "divertido"]
+  }
+];
+
+const ORDEN_CORRECTO = [1, 2, 3, 4]; // orden correcto de los data-id
+
+// ─────────────── ESTADO ───────────────
+let slideActual = 0;
+const totalSlides = 8;
+let puntosQ1 = 0, puntosQ2 = 0;
+let hucosAsignados = [];
+let chipUsado = {};
+
+// ─────────────── INIT ───────────────
+function iniciar() {
+  document.getElementById('portada').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+  renderQuiz('quiz1', Q1, 'q1');
+  renderQuiz('quiz2', Q2, 'q2');
+  renderHuecos();
+  initOrden();
+  actualizarProgreso();
+}
+
+// ─────────────── NAVEGACIÓN ───────────────
+function slide(dir) {
+  document.getElementById('s' + slideActual).classList.remove('activo');
+  slideActual = Math.max(0, Math.min(totalSlides - 1, slideActual + dir));
+  document.getElementById('s' + slideActual).classList.add('activo');
+  document.getElementById('btn-ant').disabled = slideActual === 0;
+  document.getElementById('btn-sig').disabled = slideActual === totalSlides - 1;
+  actualizarProgreso();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function actualizarProgreso() {
+  const pct = Math.round(((slideActual + 1) / totalSlides) * 100);
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('prog-label').textContent = 'Actividad ' + (slideActual + 1) + ' de ' + totalSlides;
+}
+
+// ─────────────── QUIZ ───────────────
+function renderQuiz(contenedorId, preguntas, prefijo) {
+  const cont = document.getElementById(contenedorId);
+  let html = '';
+  preguntas.forEach((q, i) => {
+    html += `<div class="card" style="margin-bottom:24px;">
+      <div class="quiz-pregunta">${i+1}. ${q.p}</div>
+      <div class="quiz-opciones" id="${prefijo}-opc-${i}">`;
+    q.opciones.forEach((op, j) => {
+      html += `<button class="quiz-opcion" onclick="responder('${prefijo}',${i},${j},${q.correcta})" id="${prefijo}-op-${i}-${j}">
+        <span class="quiz-num">${String.fromCharCode(65+j)}</span>${op}
+      </button>`;
+    });
+    html += `</div>
+      <div class="quiz-feedback" id="${prefijo}-fb-${i}"></div>
+      <button class="btn-siguiente-quiz" id="${prefijo}-next-${i}" onclick="nextQ('${prefijo}',${i},${preguntas.length})">Siguiente pregunta →</button>
+    </div>`;
+  });
+  cont.innerHTML = html;
+  // mostrar solo la primera
+  for (let i = 1; i < preguntas.length; i++) {
+    cont.children[i].style.display = 'none';
+  }
+}
+
+function responder(pref, idx, elegida, correcta) {
+  const opciones = document.querySelectorAll(`#${pref}-opc-${idx} .quiz-opcion`);
+  opciones.forEach(b => b.classList.add('bloqueada'));
+  opciones[elegida].classList.add(elegida === correcta ? 'correcta' : 'incorrecta');
+  if (elegida !== correcta) opciones[correcta].classList.add('correcta');
+
+  const preguntas = pref === 'q1' ? Q1 : Q2;
+  const fb = document.getElementById(`${pref}-fb-${idx}`);
+  const esCorrecta = elegida === correcta;
+  fb.textContent = esCorrecta ? preguntas[idx].feedback_ok : preguntas[idx].feedback_mal;
+  fb.className = 'quiz-feedback visible ' + (esCorrecta ? 'correcto' : 'incorrecto');
+  if (esCorrecta) { if (pref === 'q1') puntosQ1++; else puntosQ2++; }
+
+  document.getElementById(`${pref}-next-${idx}`).classList.add('visible');
+}
+
+function nextQ(pref, idx, total) {
+  const cont = document.getElementById(pref === 'q1' ? 'quiz1' : 'quiz2');
+  if (idx + 1 < total) {
+    cont.children[idx + 1].style.display = 'block';
+    cont.children[idx + 1].scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  document.getElementById(`${pref}-next-${idx}`).style.display = 'none';
+}
+
+// ─────────────── RESPUESTAS MODELO ───────────────
+function verRespuesta(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('visible');
+}
+
+// ─────────────── ORDENAR ───────────────
+function initOrden() {
+  const lista = document.getElementById('lista-orden');
+  let drag = null;
+  lista.querySelectorAll('.orden-item').forEach(item => {
+    item.addEventListener('dragstart', () => { drag = item; item.classList.add('dragging'); });
+    item.addEventListener('dragend', () => { drag = null; item.classList.remove('dragging'); actualizarNums(); });
+    item.addEventListener('dragover', e => { e.preventDefault(); if (drag && drag !== item) lista.insertBefore(drag, item); });
+  });
+  actualizarNums();
+}
+
+function actualizarNums() {
+  document.querySelectorAll('#lista-orden .orden-item').forEach((el, i) => {
+    el.querySelector('.orden-num').textContent = i + 1;
+  });
+}
+
+function comprobarOrden() {
+  const items = [...document.querySelectorAll('#lista-orden .orden-item')];
+  const actual = items.map(el => parseInt(el.dataset.id));
+  const correcto = JSON.stringify(actual) === JSON.stringify(ORDEN_CORRECTO);
+  const res = document.getElementById('res-orden');
+  res.className = 'orden-resultado visible ' + (correcto ? 'bien' : 'mal');
+  res.innerHTML = correcto
+    ? '✅ ¡Perfecto! Has ordenado los pasos correctamente. Así es como la IA puede ayudarte a sacar más partido a tus consultas médicas.'
+    : '🔄 Casi. El orden correcto sería: <strong>(1) Recibir el informe → (2) Preguntar a la IA → (3) Ir al médico con las preguntas → (4) Anotar lo importante.</strong> ¡Inténtalo de nuevo!';
+}
+
+// ─────────────── COMPLETAR HUECOS ───────────────
+function renderHuecos() {
+  const cont = document.getElementById('completar-area');
+  hucosAsignados = HUECOS.map(() => []);
+  chipUsado = {};
+
+  let html = '';
+  HUECOS.forEach((frase, fi) => {
+    let texto = frase.texto;
+    let huecIdx = 0;
+    texto = texto.replace(/___/g, () => {
+      const id = `hueco-${fi}-${huecIdx++}`;
+      return `<span class="hueco" id="${id}" data-fi="${fi}" data-hi="${huecIdx-1}" onclick="quitarChip(this)">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>`;
+    });
+    html += `<div class="frase-completar"><p>${texto}</p></div>`;
+
+    html += `<div class="opciones-hueco" id="chips-${fi}">`;
+    // barajar
+    const mezcladas = [...frase.opciones].sort(() => Math.random() - 0.5);
+    mezcladas.forEach(op => {
+      const cid = `chip-${fi}-${op}`;
+      html += `<span class="chip-opcion" id="${cid}" onclick="ponerChip('${fi}','${op}',this)">${op}</span>`;
+    });
+    html += `</div><hr class="sep">`;
+  });
+  cont.innerHTML = html;
+}
+
+function ponerChip(fi, op, chipEl) {
+  if (chipEl.classList.contains('usada')) return;
+  const frase = HUECOS[fi];
+  // encontrar primer hueco vacío de esta frase
+  for (let hi = 0; hi < frase.huecos.length; hi++) {
+    const hEl = document.getElementById(`hueco-${fi}-${hi}`);
+    if (!hEl.dataset.valor) {
+      hEl.textContent = op;
+      hEl.dataset.valor = op;
+      hEl.dataset.chipid = chipEl.id;
+      hEl.classList.add('relleno');
+      chipEl.classList.add('usada');
+      return;
+    }
+  }
+}
+
+function quitarChip(hEl) {
+  if (!hEl.dataset.valor) return;
+  const chipEl = document.getElementById(hEl.dataset.chipid);
+  if (chipEl) chipEl.classList.remove('usada');
+  hEl.textContent = '\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0';
+  delete hEl.dataset.valor;
+  delete hEl.dataset.chipid;
+  hEl.classList.remove('relleno', 'correcto-hueco', 'incorrecto-hueco');
+}
+
+function comprobarHuecos() {
+  let correctos = 0, total = 0;
+  HUECOS.forEach((frase, fi) => {
+    frase.huecos.forEach((respCorrecta, hi) => {
+      total++;
+      const hEl = document.getElementById(`hueco-${fi}-${hi}`);
+      if (hEl.dataset.valor === respCorrecta) {
+        hEl.classList.add('correcto-hueco'); hEl.classList.remove('incorrecto-hueco');
+        correctos++;
+      } else {
+        hEl.classList.add('incorrecto-hueco'); hEl.classList.remove('correcto-hueco');
+      }
+    });
+  });
+  const res = document.getElementById('res-huecos');
+  res.className = 'orden-resultado visible ' + (correctos === total ? 'bien' : 'mal');
+  res.innerHTML = correctos === total
+    ? `✅ ¡Perfecto! Todas las respuestas son correctas (${correctos}/${total}).`
+    : `🔄 Tienes ${correctos} de ${total} correctas. Revisa los marcados en rojo. ¡Puedes volver a intentarlo!`;
+}
+
+// ─────────────── VALORACIÓN ───────────────
+const msgs = ['', '¡Gracias por tu honestidad!', '¡Bien, podemos mejorar!', '¡Estamos en el buen camino! 😊', '¡Casi perfectas! 🌟', '¡Genial, nos alegra mucho! 🏆'];
+function valorar(n) {
+  document.querySelectorAll('.estrella').forEach((el, i) => {
+    el.classList.toggle('activa', i < n);
+  });
+  document.getElementById('valoracion-texto').textContent = msgs[n];
+}
+
+// ─────────────── FINAL ───────────────
+function mostrarFinal() {
+  document.getElementById('app').style.display = 'none';
+  const pf = document.getElementById('pantalla-final');
+  pf.classList.add('visible');
+  const total = puntosQ1 + puntosQ2;
+  document.getElementById('puntos-finales').textContent = total + ' / 6';
+}
+
+function reiniciar() {
+  location.reload();
+}
+
+// ─────────────── QR ───────────────
+let qrInstance = null;
+
+function abrirQR() {
+  document.getElementById('modal-qr').classList.add('abierto');
+}
+
+function cerrarQR() {
+  document.getElementById('modal-qr').classList.remove('abierto');
+}
+
+// Cerrar al hacer clic fuera
+document.getElementById('modal-qr').addEventListener('click', function(e) {
+  if (e.target === this) cerrarQR();
+});
+
+function cambiarTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('activo', (i === 0 && tab === 'web') || (i === 1 && tab === 'local')));
+  document.getElementById('tab-web').classList.toggle('activo', tab === 'web');
+  document.getElementById('tab-local').classList.toggle('activo', tab === 'local');
+}
+
+function limpiarQR() {
+  // solo limpia la visualización previa si el usuario modifica la URL
+  document.getElementById('url-mostrada').classList.remove('visible');
+}
+
+function generarQR() {
+  const url = document.getElementById('url-input').value.trim();
+  if (!url) { alert('Por favor, escribe primero la URL del curso.'); return; }
+  if (!url.startsWith('http')) { alert('La URL debe empezar por http:// o https://'); return; }
+
+  const cont = document.getElementById('qr-render');
+  cont.innerHTML = '';
+
+  qrInstance = new QRCode(cont, {
+    text: url,
+    width: 160,
+    height: 160,
+    colorDark: '#1a5c2a',
+    colorLight: '#ffffff',
+    correctLevel: QRCode.CorrectLevel.M
+  });
+
+  const urlEl = document.getElementById('url-mostrada');
+  urlEl.textContent = '🔗 ' + url;
+  urlEl.classList.add('visible');
+}
+</script>
+</body>
+</html>
